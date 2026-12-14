@@ -83,6 +83,12 @@
         companyName: "Bakery",
         productName: "Sandwich Tumble",
         productVersion: "0.1.0",
+        // Sandwich Tumble (2026-12-14): Unity caches only the data file by default ("no-store" for the rest), so every
+        // visit downloaded the 12 MB game code again. Cache the code and framework too: a later visit only asks the
+        // server whether each file changed (304) and loads it from the browser's Unity cache.
+        cacheControl: function (url) {
+          return /\.(data|wasm|framework\.js)\.unityweb$/.test(url) || /\.bundle/.test(url) ? "must-revalidate" : "no-store";
+        },
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
